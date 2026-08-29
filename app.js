@@ -1,177 +1,66 @@
-// Smooth scrolling navigation and interactive behaviors
-document.addEventListener('DOMContentLoaded', function() {
-    // Get navigation links
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('.section');
-    
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                // Calculate offset to account for any fixed headers
-                const offsetTop = targetSection.offsetTop - 20;
-                
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-                
-                // Update active state
-                updateActiveNavLink(this);
-            }
-        });
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+  const navLinks = [...document.querySelectorAll(".nav-link")];
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const closeMenu = () => {
+    nav?.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    document.body.classList.toggle("menu-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  const updateActiveLink = () => {
+    const offset = (header?.offsetHeight || 0) + 42;
+    let current = "";
+
+    for (const section of sections) {
+      if (window.scrollY + offset >= section.offsetTop) {
+        current = section.id;
+      }
+    }
+
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${current}`;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
-    
-    // Update active navigation link based on scroll position
-    function updateActiveNavLink(activeLink = null) {
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-        });
-        
-        if (activeLink) {
-            activeLink.classList.add('active');
-        } else {
-            // Determine active section based on scroll position
-            let currentSection = '';
-            const scrollPosition = window.scrollY + 100;
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    currentSection = section.getAttribute('id');
-                }
-            });
-            
-            // Update active nav link
-            navLinks.forEach(link => {
-                if (link.getAttribute('href') === `#${currentSection}`) {
-                    link.classList.add('active');
-                }
-            });
+  };
+
+  updateActiveLink();
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+
+  const revealItems = document.querySelectorAll(".reveal");
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
         }
-    }
-    
-    // Add scroll listener for active section detection
-    let scrollTimeout;
-    window.addEventListener('scroll', function() {
-        // Debounce scroll events for performance
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-            updateActiveNavLink();
-        }, 10);
-    });
-    
-    // Add subtle animations on scroll
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe content blocks for subtle entrance animations
-    const contentBlocks = document.querySelectorAll('.content-block, .contact-block');
-    contentBlocks.forEach(block => {
-        // Set initial state
-        block.style.opacity = '0';
-        block.style.transform = 'translateY(20px)';
-        block.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-        
-        observer.observe(block);
-    });
-    
-    // Enhanced contact link interactions
-    const contactLinks = document.querySelectorAll('.contact-link');
-    contactLinks.forEach(link => {
-        link.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateX(4px)';
-        });
-        
-        link.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateX(0)';
-        });
-    });
-    
-    // Add a subtle parallax effect to the hero section
-    const heroSection = document.querySelector('.section--hero');
-    if (heroSection) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.3;
-            
-            if (scrolled < heroSection.offsetHeight) {
-                heroSection.style.transform = `translateY(${rate}px)`;
-            }
-        });
-    }
-    
-    // Keyboard navigation support
-    document.addEventListener('keydown', function(e) {
-        // Enable keyboard navigation with arrow keys
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-            const activeNav = document.querySelector('.nav-link.active');
-            if (activeNav) {
-                const nextNav = activeNav.parentElement.nextElementSibling?.querySelector('.nav-link');
-                if (nextNav) {
-                    nextNav.click();
-                }
-            }
-        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            const activeNav = document.querySelector('.nav-link.active');
-            if (activeNav) {
-                const prevNav = activeNav.parentElement.previousElementSibling?.querySelector('.nav-link');
-                if (prevNav) {
-                    prevNav.click();
-                }
-            }
-        }
-    });
-    
-    // Initialize with the first section as active if at top of page
-    if (window.scrollY < 100) {
-        const firstNavLink = navLinks[0];
-        if (firstNavLink) {
-            updateActiveNavLink(firstNavLink);
-        }
-    }
-    
-    // Add focus indicators for better accessibility
-    navLinks.forEach(link => {
-        link.addEventListener('focus', function() {
-            this.setAttribute('aria-current', 'page');
-        });
-        
-        link.addEventListener('blur', function() {
-            this.removeAttribute('aria-current');
-        });
-    });
-    
-    // Handle reduced motion preferences
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // Disable animations for users who prefer reduced motion
-        const style = document.createElement('style');
-        style.textContent = `
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        `;
-        document.head.appendChild(style);
-    }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+    revealItems.forEach((item) => observer.observe(item));
+  }
 });

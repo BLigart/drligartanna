@@ -1,113 +1,189 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Ligárt Anna - Ügyvéd</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dr. Ligárt Anna ügyvéd – jogi tanácsadás, képviselet, cégeljárás és szerződések Ózdon és Kazincbarcikán.">
+  <meta name="theme-color" content="#173b39">
+  <title>Dr. Ligárt Anna | Ügyvéd</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <h1 class="lawyer-name">Dr. Ligárt Anna</h1>
-            <p class="profession">ügyvéd</p>
-            <nav class="navigation">
-                <a href="#bemutatkozas" class="nav-link">Bemutatkozás</a>
-				<a href="#szolgaltatasok" class="nav-link">Szolgáltatások</a>
-                <a href="#kapcsolat" class="nav-link">Kapcsolat</a>
-            </nav>
+  <a class="skip-link" href="#main">Ugrás a tartalomra</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Dr. Ligárt Anna – kezdőlap">
+        <span class="brand-mark" aria-hidden="true">LA</span>
+        <span class="brand-copy">
+          <strong>Dr. Ligárt Anna</strong>
+          <span>ügyvéd</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Menü megnyitása</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Fő navigáció">
+        <a href="#bemutatkozas" class="nav-link">Bemutatkozás</a>
+        <a href="#szolgaltatasok" class="nav-link">Szolgáltatások</a>
+        <a href="#kapcsolat" class="nav-link">Kapcsolat</a>
+        <a href="tel:+36308580505" class="nav-cta">Hívás</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Dr. Ligárt Anna Ügyvédi Iroda</p>
+          <h1 id="hero-title">Megbízható jogi segítség, személyes odafigyeléssel.</h1>
+          <p class="hero-lead">Ügyfélorientált, diszkrét és rugalmas ügyvédi munka Ózdon és Kazincbarcikán.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+36308580505">Időpont-egyeztetés</a>
+            <a class="button button-secondary" href="#szolgaltatasok">Szolgáltatások</a>
+          </div>
+
+          <div class="hero-meta" aria-label="Fő információk">
+            <div><span>Nyelvek</span><strong>Magyar · Szlovák · Angol</strong></div>
+            <div><span>Ügyfélfogadás</span><strong>H–P · 09:00–17:00</strong></div>
+          </div>
         </div>
-    </header>
 
-    <main class="main-content">
-        <section id="home" class="section section--hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h2 class="hero-title">Professzionális jogi szolgáltatások</h2>
-                    <p class="hero-subtitle">Ügyfélorientált, diszkrét és rugalmas ügyvédi munka</p>
-                </div>
-            </div>
-        </section>
+        <aside class="hero-card reveal" aria-label="Kapcsolati összefoglaló">
+          <div class="hero-card-accent"></div>
+          <p class="card-kicker">Kapcsolat</p>
+          <a class="quick-contact" href="tel:+36308580505">
+            <span>Telefon</span>
+            <strong>+36 30 858 0505</strong>
+          </a>
+          <a class="quick-contact" href="mailto:anna.ligart@gmail.com">
+            <span>E-mail</span>
+            <strong>anna.ligart@gmail.com</strong>
+          </a>
+          <div class="office-summary">
+            <span>Irodák</span>
+            <p>Ózd · Kazincbarcika</p>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-        <section id="bemutatkozas" class="section section--about">
-            <div class="container">
-                <h2 class="section-title">Bemutatkozás</h2>
-                <div class="content-block">
-                    <p class="intro-text">Jogi tanulmányaim az Eötvös Loránd Tudományegyetem Állam- és Jogtudományi Karán folytattam, majd az egyetemi tanulmányok befejeztével ügyvédjelöltként helyezkedtem el. 2019-ben szereztem jogi szakvizsgát jeles eredménnyel.</p>
-					<br>
-					<p class="intro-text">Jelenleg a Dr. Ligárt Anna Ügyvédi Iroda tagjaként végzem ügyvédi tevékenységem. Irodám Ózdon és Kazincbarcikán található.</p>
-					<br>
-					<p class="intro-text">Forduljon hozzám bizalommal!</p>
-                </div>
-            </div>
-        </section>
-		
-		<section id="szolgaltatasok" class="section section--services">
-            <div class="container">
-                <h2 class="section-title">Szolgáltatások</h2>
-                <div class="content-block">
-                    <p class="intro-text">Ügyvédi szolgáltatás</p>
-                    <br>
-					<p class="intro-text">Képviselet peres és peren kívüli eljárásokban</p>
-                    <br>
-					<p class="intro-text">Cégeljárás</p>
-                    <br>
-					<p class="intro-text">Szerződések készítése</p>
-                    <br>
-					<p class="intro-text">Jogi tanácsadás</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="kapcsolat" class="section section--contact">
-            <div class="container">
-                <h2 class="section-title">Kapcsolat</h2>
-                <div class="contact-grid">
-                    <div class="contact-block">
-                        <h3 class="contact-heading">Elérhetőség</h3>
-                        <div class="contact-item">
-                            <span class="contact-label">Telefonszám:</span>
-                            <a href="tel:+36308580505" class="contact-link">+36 30 858 0505</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">E-mail:</span>
-                            <a href="mailto:anna.ligart@gmail.com" class="contact-link">anna.ligart@gmail.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Irodám címe:</span>
-                            <a href="https://maps.app.goo.gl/kpPxdj8AVcXcc66MA" target="_blank" class="contact-link address-link">3600 Ózd, Jászi Oszkár út 3. sz. I. em. 106/1.</a>
-                        </div>
-						<div class="contact-item">
-                            <span class="contact-label">Alirodám címe:</span>
-                            <a href="https://maps.app.goo.gl/M8zbEFGqdVXnAeadA" target="_blank" class="contact-link address-link">3700 Kazincbarcika, Mátyás király utca 2.</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-block">
-                        <h3 class="contact-heading">További információk</h3>
-                        <div class="contact-item">
-                            <span class="contact-label">Nyelvek:</span>
-                            <span class="contact-value">Magyar, Szlovák, Angol</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Ügyfélfogadás:</span>
-                            <span class="contact-value">Hétfő-Péntek 09:00-17:00<br>előzetes egyeztetés alapján</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p class="footer-text">Ezt a honlapot a B.-A.-Z. Vármegyei Ügyvédi Kamara által nyilvántartott dr. Ligárt Anna Ügyvédi Iroda tartja fenn, az ügyvédekre vonatkozó jogszabályok és belső szabályzatok szerint, amelyek az ügyféljogra vonatkozó tájékoztatással együtt a <a href="https://www.magyarugyvedikamara.hu" target="_blank">www.magyarugyvedikamara.hu</a> és <a href="https://www.miskolciugyvedikamara.hu" target="_blank">www.miskolciugyvedikamara.hu</a> honlapon találhatóak.</p>
+    <section id="bemutatkozas" class="section section-light">
+      <div class="container about-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Bemutatkozás</p>
+          <h2>Jogi szakértelem közérthetően és elérhetően.</h2>
         </div>
-    </footer>
 
-    <script src="app.js"></script>
+        <div class="about-copy reveal">
+          <p>Jogi tanulmányaim az Eötvös Loránd Tudományegyetem Állam- és Jogtudományi Karán folytattam, majd az egyetemi tanulmányok befejeztével ügyvédjelöltként helyezkedtem el. 2019-ben szereztem jogi szakvizsgát jeles eredménnyel.</p>
+          <p>Jelenleg a Dr. Ligárt Anna Ügyvédi Iroda tagjaként végzem ügyvédi tevékenységem. Irodám Ózdon és Kazincbarcikán található.</p>
+          <p class="about-highlight">Forduljon hozzám bizalommal!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="szolgaltatasok" class="section services">
+      <div class="container">
+        <div class="section-heading section-heading-centered reveal">
+          <p class="eyebrow">Szolgáltatások</p>
+          <h2>Jogi támogatás magánszemélyeknek és vállalkozásoknak.</h2>
+          <p>Átlátható, személyre szabott segítség a legfontosabb jogi helyzetekben.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-number">01</span>
+            <h3>Ügyvédi szolgáltatás</h3>
+            <p>Személyes jogi közreműködés és ügyintézés az adott helyzethez igazítva.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-number">02</span>
+            <h3>Jogi képviselet</h3>
+            <p>Képviselet peres és peren kívüli eljárásokban.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-number">03</span>
+            <h3>Cégeljárás</h3>
+            <p>Jogi közreműködés gazdasági társaságokkal kapcsolatos eljárásokban.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-number">04</span>
+            <h3>Szerződések</h3>
+            <p>Szerződések készítése és a szükséges jogi dokumentáció összeállítása.</p>
+          </article>
+
+          <article class="service-card reveal service-card-wide">
+            <span class="service-number">05</span>
+            <h3>Jogi tanácsadás</h3>
+            <p>Érthető, gyakorlatias tájékoztatás a lehetséges jogi megoldásokról.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kapcsolat" class="section contact-section">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-intro">
+            <p class="eyebrow">Kapcsolat</p>
+            <h2>Egyeztessünk időpontot.</h2>
+            <p>Ügyfélfogadás hétfőtől péntekig 09:00–17:00 között, előzetes egyeztetés alapján.</p>
+            <a class="button button-light" href="tel:+36308580505">+36 30 858 0505</a>
+          </div>
+
+          <div class="contact-details">
+            <a class="contact-row" href="mailto:anna.ligart@gmail.com">
+              <span>E-mail</span>
+              <strong>anna.ligart@gmail.com</strong>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="contact-row" href="https://maps.app.goo.gl/kpPxdj8AVcXcc66MA" target="_blank" rel="noopener noreferrer">
+              <span>Ózdi iroda</span>
+              <strong>3600 Ózd, Jászi Oszkár út 3. sz. I. em. 106/1.</strong>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="contact-row" href="https://maps.app.goo.gl/M8zbEFGqdVXnAeadA" target="_blank" rel="noopener noreferrer">
+              <span>Kazincbarcikai aliroda</span>
+              <strong>3700 Kazincbarcika, Mátyás király utca 2.</strong>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="contact-row contact-row-static">
+              <span>Nyelvek</span>
+              <strong>Magyar, Szlovák, Angol</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Dr. Ligárt Anna</strong>
+        <span>ügyvéd</span>
+      </div>
+      <p>Ezt a honlapot a B.-A.-Z. Vármegyei Ügyvédi Kamara által nyilvántartott dr. Ligárt Anna Ügyvédi Iroda tartja fenn, az ügyvédekre vonatkozó jogszabályok és belső szabályzatok szerint, amelyek az ügyféljogra vonatkozó tájékoztatással együtt a <a href="https://www.magyarugyvedikamara.hu" target="_blank" rel="noopener noreferrer">Magyar Ügyvédi Kamara</a> és a <a href="https://www.miskolciugyvedikamara.hu" target="_blank" rel="noopener noreferrer">Miskolci Ügyvédi Kamara</a> honlapján találhatóak.</p>
+      <a class="back-to-top" href="#top">Vissza az elejére ↑</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
